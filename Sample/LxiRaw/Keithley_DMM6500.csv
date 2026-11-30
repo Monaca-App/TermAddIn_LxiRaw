@@ -1,0 +1,54 @@
+; ==============================================================================
+; Term Macro Script (LxiRaw)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Keithley DMM6500 6.5桁デジタルマルチメータ
+; 準拠マニュアル: DMM6500 Reference Manual (https://www.tek.com/)
+; ==============================================================================
+TITLE, "LxiRaw - DMM6500 6.5桁デジタルマルチメータ"
+
+COMMAND, "RAW_DMM6500_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS", "*RST;*CLS"
+,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "RAW_DMM6500_MEAS_DCV", "RESULT_DATA"
+,PARAM, "MEAS_FUNC", List, "測定機能", "VOLT:DC", "VOLT:AC", "CURR:DC", "RES"
+,PARAM, "NPLC", List, "積分時間NPLC", "1", "0.1", "10"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Judge, EQU, "$MEAS_FUNC$", "VOLT:AC", #SETUP_NPLC#
+,SEQUENCE, 30, LxiRaw_Send, ":SENS:FUNC 'VOLT:AC'"
+,SEQUENCE, 40, Jump, #INIT_LOOP#
+,SEQUENCE, #SETUP_NPLC#, LxiRaw_Send, ":SENS:FUNC '$MEAS_FUNC$';:SENS:$MEAS_FUNC$:NPLC $NPLC$"
+,SEQUENCE, #INIT_LOOP#, Param_Set, "RAW_DMM6500_MEAS_DCV", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiRaw_Query, ":READ?", "RAW_VAL", 5000
+,SEQUENCE, 80, Judge, EQU, "$NPLC$", "10", #PARSE_STD#
+,SEQUENCE, 90, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_HI_NO_TS#
+,SEQUENCE, 100, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.8f"
+,SEQUENCE, 110, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_HI_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.8f"
+,SEQUENCE, 130, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_STD_NO_TS#
+,SEQUENCE, 150, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 160, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_STD_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "RAW_DMM6500_MEAS_DCV", "LOOP_CNT", "1"
+,SEQUENCE, 190, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 200, Wait, $INTERVAL$
+,SEQUENCE, 210, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 230, Exit
+
+COMMAND, "RAW_DMM6500_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

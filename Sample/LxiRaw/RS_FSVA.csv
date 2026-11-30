@@ -1,0 +1,53 @@
+; ==============================================================================
+; Term Macro Script (LxiRaw)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: Rohde & Schwarz FSVA3000 シグナル・スペクトラムアナライザ
+; 準拠マニュアル: FSVA3000 User Manual (https://www.rohde-schwarz.com/)
+; ==============================================================================
+TITLE, "LxiRaw - R&S FSVA3000 スペクトラムアナライザ"
+
+COMMAND, "RAW_FSVA_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;INIT:CONT OFF", "*RST;*CLS;INIT:CONT OFF"
+,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "RAW_FSVA_MEAS_PEAK", "RESULT_DATA"
+,PARAM, "CENTER_FREQ", Text, "中心周波数(Hz)", "2.45E9"
+,PARAM, "SPAN_FREQ", Text, "スパン周波数(Hz)", "100E6"
+,PARAM, "MEAS_TARGET", List, "取得項目", "LEVEL", "FREQ"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, LxiRaw_Send, "FREQ:CENT $CENTER_FREQ$;FREQ:SPAN $SPAN_FREQ$"
+,SEQUENCE, 30, Param_Set, "RAW_FSVA_MEAS_PEAK", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Judge, EQU, "$MEAS_TARGET$", "LEVEL", #QUERY_FREQ#
+,SEQUENCE, 50, LxiRaw_Query, "INIT:IMM;*WAI;CALC:MARK1:MAX:PEAK;CALC:MARK1:Y?", "RAW_VAL", 5000
+,SEQUENCE, 60, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_LVL_NO_TS#
+,SEQUENCE, 70, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.3f"
+,SEQUENCE, 80, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_LVL_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.3f"
+,SEQUENCE, 100, Jump, #CHECK_COUNT#
+,SEQUENCE, #QUERY_FREQ#, LxiRaw_Query, "INIT:IMM;*WAI;CALC:MARK1:MAX:PEAK;CALC:MARK1:X?", "RAW_VAL", 5000
+,SEQUENCE, 120, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_FRQ_NO_TS#
+,SEQUENCE, 130, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.1f"
+,SEQUENCE, 140, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_FRQ_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.1f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "RAW_FSVA_MEAS_PEAK", "LOOP_CNT", "1"
+,SEQUENCE, 170, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 180, Wait, $INTERVAL$
+,SEQUENCE, 190, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 210, Exit
+
+COMMAND, "RAW_FSVA_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

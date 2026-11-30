@@ -1,0 +1,53 @@
+; ==============================================================================
+; Term Macro Script (LxiRaw)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: 菊水電子工業 (KIKUSUI) PMX-A シリーズ直流安定化電源
+; 準拠マニュアル: PMX-A Communication Interface Manual (https://www.kikusui.co.jp/)
+; ==============================================================================
+TITLE, "LxiRaw - PMX-A 直流安定化電源"
+
+COMMAND, "RAW_PMX_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;OUTP OFF", "*RST;*CLS;OUTP OFF"
+,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "RAW_PMX_MEAS_VOLT", "RESULT_DATA"
+,PARAM, "MEAS_TARGET", List, "測定対象", "VOLT", "CURR"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Param_Set, "RAW_PMX_MEAS_VOLT", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, Judge, EQU, "$MEAS_TARGET$", "VOLT", #QUERY_CURR#
+,SEQUENCE, 40, LxiRaw_Query, "MEAS:VOLT?", "RAW_VAL", 5000
+,SEQUENCE, 50, Jump, #PARSE_DATA#
+,SEQUENCE, #QUERY_CURR#, LxiRaw_Query, "MEAS:CURR?", "RAW_VAL", 5000
+,SEQUENCE, #PARSE_DATA#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_NO_TS#
+,SEQUENCE, 80, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 90, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "RAW_PMX_MEAS_VOLT", "LOOP_CNT", "1"
+,SEQUENCE, 120, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 130, Wait, $INTERVAL$
+,SEQUENCE, 140, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 160, Exit
+
+COMMAND, "RAW_PMX_SET_OUTPUT"
+,PARAM, "VOLT", Text, "出力電圧(V)", "5.0"
+,PARAM, "CURR", Text, "電流制限(A)", "1.0"
+,PARAM, "OUTP", List, "出力制御", "OFF", "ON"
+,SEQUENCE, 10, LxiRaw_Send, "APPL $VOLT$,$CURR$;OUTP $OUTP$"
+,SEQUENCE, 20, Exit
+
+COMMAND, "RAW_PMX_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

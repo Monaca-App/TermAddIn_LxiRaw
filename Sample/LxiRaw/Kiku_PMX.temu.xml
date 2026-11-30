@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<TermEmulatorProfile Version="1.0">
+  <Channel ChannelId="0" Enabled="true" Name="Sample Kiku_PMX (LxiRaw 127.0.0.1:5025)" Mode="TcpServerDevice" ProtocolKey="LxiRaw" ShareGlobalMemory="true">
+    <EndpointA PortName="COM10" BaudRate="9600" DataBits="8" Parity="None" StopBits="One" Handshake="None" ListenAddress="127.0.0.1" Port="5025" PipeName="TermEmulatorPipe0" />
+    <EndpointB TargetHost="127.0.0.1" TargetPort="5025" TargetPortName="COM11" TargetBaudRate="9600" />
+    <Framing DelimiterMode="Lf" IdleTimeoutMs="20" FixedFrameLength="8" CustomDelimiterHex="0A" EncodingName="ASCII" DefaultTerminator="\n" DefaultChecksum="None" />
+    <ProtocolOptions>
+      <ProtocolOption Key="BaseDelayMs" Value="5" />
+      <ProtocolOption Key="DefaultStb" Value="16" />
+      <ProtocolOption Key="DualStackIpv6" Value="true" />
+      <ProtocolOption Key="IdnResponse" Value="KIKUSUI,PMX18-5A,AA000001,1.05" />
+      <ProtocolOption Key="SubAddress" Value="" />
+    </ProtocolOptions>
+    <Rules>
+      <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="KIKUSUI,PMX18-5A,AA000001,1.05" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r002" Enabled="true" Name="Measure Voltage" Priority="20" PatternType="ContainsAscii" MatchPattern="MEAS:VOLT?" CaseSensitive="false" ReplyPayload="+$RANDF:4.9950,5.0050$" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r003" Enabled="true" Name="Measure Current" Priority="30" PatternType="ContainsAscii" MatchPattern="MEAS:CURR?" CaseSensitive="false" ReplyPayload="+$RANDF:0.4980,0.5060$" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+      <Rule RuleId="r004" Enabled="true" Name="System Error" Priority="40" PatternType="ContainsAscii" MatchPattern="SYST:ERR?" CaseSensitive="false" ReplyPayload="0,&quot;No error&quot;" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />
+    </Rules>
+    <FaultInjection Enabled="false" Direction="TxOnly" BaseLatencyMs="20" JitterMs="5" ChunkSplitEnabled="false" ChunkSizeBytes="16" InterChunkGapMs="10" DropTrigger="EveryNPackets" DropEveryN="10" DropPercent="5" CorruptTrigger="EveryNPackets" CorruptKind="InvertLastTwoBytes" CorruptEveryN="10" CorruptPercent="5" DisconnectEveryNPackets="0" DisconnectHoldMs="500" />
+    <PeriodicEmit PeriodicEnabled="false" IntervalMs="2000" PeriodicPayload="+3.300000E+00" PeriodicIsHex="false" AppendChecksum="None" AppendTerminator="true" ScenarioEnabled="false" ScenarioLoop="true" />
+  </Channel>
+</TermEmulatorProfile>

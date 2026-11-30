@@ -1,0 +1,60 @@
+; ==============================================================================
+; Term Macro Script (LxiRaw)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: 横河計測 (YOKOGAWA) WT310E デジタルパワーメータ
+; 準拠マニュアル: WT310E Communication Interface User's Manual (https://tmi.yokogawa.com/)
+; ==============================================================================
+TITLE, "LxiRaw - WT310E デジタルパワーメータ"
+
+COMMAND, "RAW_WT310E_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:COMM:HEAD OFF;:NUM:FORM ASC", "*RST;*CLS;:COMM:HEAD OFF;:NUM:FORM ASC"
+,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+COMMAND, "RAW_WT310E_MEAS_POWER", "RESULT_DATA"
+,PARAM, "MEAS_ITEM", List, "測定項目", "有効電力", "実効電圧", "実効電流", "電力・電圧・電流"
+,PARAM, "ELEM", List, "エレメント番号", "1", "2", "3", "SIGMA"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Judge, EQU, "$MEAS_ITEM$", "電力・電圧・電流", #CHK_VOLT#
+,SEQUENCE, 30, LxiRaw_Send, ":NUM:NORM:NUM 3;:NUM:NORM:ITEM1 P,$ELEM$;:NUM:NORM:ITEM2 U,$ELEM$;:NUM:NORM:ITEM3 I,$ELEM$"
+,SEQUENCE, 40, Jump, #INIT_LOOP#
+,SEQUENCE, #CHK_VOLT#, Judge, EQU, "$MEAS_ITEM$", "実効電圧", #CHK_CURR#
+,SEQUENCE, 60, LxiRaw_Send, ":NUM:NORM:NUM 1;:NUM:NORM:ITEM1 U,$ELEM$"
+,SEQUENCE, 70, Jump, #INIT_LOOP#
+,SEQUENCE, #CHK_CURR#, Judge, EQU, "$MEAS_ITEM$", "実効電流", #SETUP_PWR#
+,SEQUENCE, 90, LxiRaw_Send, ":NUM:NORM:NUM 1;:NUM:NORM:ITEM1 I,$ELEM$"
+,SEQUENCE, 100, Jump, #INIT_LOOP#
+,SEQUENCE, #SETUP_PWR#, LxiRaw_Send, ":NUM:NORM:NUM 1;:NUM:NORM:ITEM1 P,$ELEM$"
+,SEQUENCE, #INIT_LOOP#, Param_Set, "RAW_WT310E_MEAS_POWER", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiRaw_Query, ":NUM:NORM:VAL?", "RAW_VAL", 5000
+,SEQUENCE, 140, Judge, EQU, "$MEAS_ITEM$", "電力・電圧・電流", #PARSE_1VAL#
+,SEQUENCE, 150, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_3VAL_NO_TS#
+,SEQUENCE, 160, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f,%f,%f", "%s, %s, %0.4f, %0.4f, %0.4f"
+,SEQUENCE, 170, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_3VAL_NO_TS#, Set_Data, "RESULT_DATA", "R:%f,%f,%f", "%0.4f, %0.4f, %0.4f"
+,SEQUENCE, 190, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_1VAL#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_1VAL_NO_TS#
+,SEQUENCE, 210, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 220, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_1VAL_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "RAW_WT310E_MEAS_POWER", "LOOP_CNT", "1"
+,SEQUENCE, 250, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 260, Wait, $INTERVAL$
+,SEQUENCE, 270, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 290, Exit
+
+COMMAND, "RAW_WT310E_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit

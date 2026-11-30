@@ -1,0 +1,70 @@
+; ==============================================================================
+; Term Macro Script (LxiRaw)
+; 生成AI: Antigravity (Gemini)
+; 対象機器: 日置電機 (HIOKI) IM3536 LCRメータ
+; 準拠マニュアル: IM3536 通信コマンド取扱説明書 (https://www.hioki.com/jp/products/detail?product_key=5624)
+; ==============================================================================
+TITLE, "LxiRaw - IM3536 LCRメータ"
+
+; ==============================================================================
+; 1. 接続・初期化コマンド (INIT)
+; ==============================================================================
+COMMAND, "RAW_IM3536_INIT"
+,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
+,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "ALIAS", List, "セッションエイリアス", "default"
+,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:HEAD OFF", "*RST;*CLS;:HEAD OFF"
+,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
+,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
+,SEQUENCE, 30, Exit
+
+; ==============================================================================
+; 2. 連続／単発測定コマンド (MEAS_Z)
+; ==============================================================================
+COMMAND, "RAW_IM3536_MEAS_Z", "RESULT_DATA"
+,PARAM, "FREQ", List, "測定周波数(Hz)", "1000", "100", "10000", "100000", "1000000"
+,PARAM, "VOLT", List, "測定電圧(V)", "1.0", "0.1", "0.5", "2.0", "5.0"
+,PARAM, "MEAS_ITEM", List, "測定項目", "インピーダンスと位相", "インピーダンスのみ", "静電容量と損失係数", "インダクタンスとQ値"
+,PARAM, "COUNT", List, "取得回数", "1", "5", "10", "20", "50", "100"
+,PARAM, "INTERVAL", List, "サンプリング周期(ms)", "100", "50", "200", "500", "1000", "2000"
+,PARAM, "TIMESTAMP_EN", List, "タイムスタンプ付加", "false", "true"
+,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
+,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
+,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
+,SEQUENCE, 20, Judge, EQU, "$MEAS_ITEM$", "インピーダンスのみ", #CHK_CSD#
+,SEQUENCE, 30, LxiRaw_Send, ":FREQ $FREQ$;:VOLT $VOLT$;:MEAS:ITEM Z"
+,SEQUENCE, 40, Jump, #INIT_LOOP#
+,SEQUENCE, #CHK_CSD#, Judge, EQU, "$MEAS_ITEM$", "静電容量と損失係数", #CHK_LSQ#
+,SEQUENCE, 60, LxiRaw_Send, ":FREQ $FREQ$;:VOLT $VOLT$;:MEAS:ITEM CS,D"
+,SEQUENCE, 70, Jump, #INIT_LOOP#
+,SEQUENCE, #CHK_LSQ#, Judge, EQU, "$MEAS_ITEM$", "インダクタンスとQ値", #SETUP_ZPHASE#
+,SEQUENCE, 90, LxiRaw_Send, ":FREQ $FREQ$;:VOLT $VOLT$;:MEAS:ITEM LS,Q"
+,SEQUENCE, 100, Jump, #INIT_LOOP#
+,SEQUENCE, #SETUP_ZPHASE#, LxiRaw_Send, ":FREQ $FREQ$;:VOLT $VOLT$;:MEAS:ITEM Z,PHASE"
+,SEQUENCE, #INIT_LOOP#, Param_Set, "RAW_IM3536_MEAS_Z", "0", "LOOP_CNT"
+,SEQUENCE, #LOOP_START#, LxiRaw_Query, ":MEAS?", "RAW_VAL", 5000
+,SEQUENCE, 140, Judge, EQU, "$MEAS_ITEM$", "インピーダンスのみ", #PARSE_2VAL#
+,SEQUENCE, 150, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_1VAL_NO_TS#
+,SEQUENCE, 160, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f", "%s, %s, %0.6f"
+,SEQUENCE, 170, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_1VAL_NO_TS#, Set_Data, "RESULT_DATA", "R:%f", "%0.6f"
+,SEQUENCE, 190, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_2VAL#, Judge, EQU, "$TIMESTAMP_EN$", "true", #PARSE_2VAL_NO_TS#
+,SEQUENCE, 210, Set_Data, "RESULT_DATA", "[ %s %s ] R:%f,%f", "%s, %s, %0.6f, %0.6f"
+,SEQUENCE, 220, Jump, #CHECK_COUNT#
+,SEQUENCE, #PARSE_2VAL_NO_TS#, Set_Data, "RESULT_DATA", "R:%f,%f", "%0.6f, %0.6f"
+,SEQUENCE, #CHECK_COUNT#, Param_Add, "RAW_IM3536_MEAS_Z", "LOOP_CNT", "1"
+,SEQUENCE, 250, Judge, LT, $LOOP_CNT$, $COUNT$, #FINISH#
+,SEQUENCE, 260, Wait, $INTERVAL$
+,SEQUENCE, 270, Jump, #LOOP_START#
+,SEQUENCE, #FINISH#, Time_Stamp, false
+,SEQUENCE, 290, Exit
+
+; ==============================================================================
+; 3. 通信終了コマンド (CLOSE)
+; ==============================================================================
+COMMAND, "RAW_IM3536_CLOSE"
+,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
+,SEQUENCE, 20, Exit
