@@ -1,7 +1,7 @@
 ﻿# LxiRaw（LAN［LXI］SCPI Raw Socket 通信）アドイン取扱説明書
 
-👉 [← TermAddIn_LxiRaw 製品トップに戻る](../README.md)  
-👉 [← プロパティ設定画面取扱説明書（共通）](../プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](../マクロスクリプト取扱説明書.Md)
+👉 [← TermAddIn_LxiRaw 製品トップに戻る](../../README.md)  
+👉 [← プロパティ設定画面取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/プロパティ設定画面取扱説明書.Md) ／ [← TermEmulator 操作説明書（共通）](https://github.com/Monaca-App/TermEmulator/blob/main/Manual/TermEmulator操作説明書.Md) ／ [← マクロスクリプト取扱説明書（共通）](https://github.com/Monaca-App/TermAddIn/blob/main/Manual/マクロスクリプト取扱説明書.Md)
 
 ---
 
@@ -47,8 +47,8 @@ LAN 計測器の通信方式には主に 3 種類あります。 **「まずは�
 | 通信方式 | 特徴と向いているケース |
 | :--- | :--- |
 | **`LxiRaw`（本書）** | **最もシンプル・高速** 。標準 TCP ポート `5025` に直接文字コマンドを送るだけ。現行の一般的な DMM・電源・オシロスコープのほとんどが対応しています。 |
-| **[LxiVxi11](../LxiVxi11/LxiVxi11取扱説明書.Md)** | 古い GPIB 計測器を LAN 変換器（ゲートウェイ）経由で繋ぐ場合や、測定中の割り込み状態確認（STB）・排他ロックが必要な場合に使います。 |
-| **[LxiHiSlip](../LxiHiSlip/LxiHiSlip取扱説明書.Md)** | 最新高速オシロスコープ等の大容量波形転送や、通信の暗号化（TLS 2.0）が必要な場合に使います。 |
+| **[LxiVxi11](https://github.com/Monaca-App/TermAddIn_LxiVxi11/blob/main/Manual/LxiVxi11/LxiVxi11取扱説明書.Md)** | 古い GPIB 計測器を LAN 変換器（ゲートウェイ）経由で繋ぐ場合や、測定中の割り込み状態確認（STB）・排他ロックが必要な場合に使います。 |
+| **[LxiHiSlip](https://github.com/Monaca-App/TermAddIn_LxiHiSlip/blob/main/Manual/LxiHiSlip/LxiHiSlip取扱説明書.Md)** | 最新高速オシロスコープ等の大容量波形転送や、通信の暗号化（TLS 2.0）が必要な場合に使います。 |
 
 ### 設定の妥当性を判断するためのチェックポイント
 | 確認項目 | 項目の意味 | 設定値の目安・確認方法 |
