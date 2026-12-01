@@ -43,6 +43,17 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 
 ---
 
+## 🖥️ GUI 画面の構成と操作方法
+
+TermAddIn メイン画面の **[通信モード(M)]** で **$(System.Collections.Hashtable.Mode)** を選択し、 **[通信ポート(C)] ➔ [プロパティ(P)]** を開くと、本エクステンション専用の **「LXI Raw」タブ** が表示されます。
+
+![TermAddIn_LxiRaw 通信設定画面](./Manual/LxiRaw/images/term_properties_lxiraw.svg)
+
+* **SCPI Raw Socket 接続設定**: 計測器の IP アドレス（IPv4 / IPv6 対応）とポート番号（既定 `5025`）、終端デリミタ（`LF` / `CRLF`）、およびタイムアウトを設定します。
+* **仮想計測器検証**: `TermEmulator` の LXI Raw 仮想計測器へ `127.0.0.1:5025`（または `[::1]:5025`）で接続し、実機なしで SCPI 自動計測をテストできます。
+* **詳細マニュアル**: 各設定項目の詳細および TermEmulator 仮想機器連携手順は、 **[LxiRaw アドイン取扱説明書](./Manual/LxiRaw/LxiRaw取扱説明書.Md)** を参照してください。
+
+---
 ## 🔌 提供コマンド一覧（`LxiRaw_*`）
 
 ※ SCPI 固有の命令（`*OPC?` 完了待機や `SYST:ERR?` チェック等）は [GpibAddIn](https://github.com/Monaca-App/GpibAddIn) と同様に CSV マクロスクリプト（ミニシーケンス）側で柔軟に構成する言語非依存設計です。
