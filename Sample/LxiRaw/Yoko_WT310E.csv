@@ -8,7 +8,7 @@ TITLE, "LxiRaw - WT310E デジタルパワーメータ"
 
 COMMAND, "RAW_WT310E_INIT"
 ,PARAM, "IP", Text, "接続先IP", "127.0.0.1"
-,PARAM, "PORT", Text, "TCPポート", "5025"
+,PARAM, "PORT", Text, "TCPポート", "10001"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;:COMM:HEAD OFF;:NUM:FORM ASC", "*RST;*CLS;:COMM:HEAD OFF;:NUM:FORM ASC"
 ,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"

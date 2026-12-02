@@ -1,7 +1,7 @@
 ﻿ターミナルコマンド実行 を禁止した状態で、以下を実行してください
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.keysight.com/find/34461A (Keysight Truevolt Series DMM Operating and Service Guide) を元に、
 
 Keysight Technologies Truevolt 34461A 6.5桁 DMM 用の LxiRaw マクロスクリプト自動生成 AI指示書を
@@ -18,7 +18,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keysight_34461A.temu.xml (TermEm
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.tek.com/en/products/keithley/digital-multimeter/dmm6500 (DMM6500 Reference Manual) を元に、
 
 Keithley Instruments DMM6500 6.5桁 グラフィカル DMM 用の LxiRaw マクロスクリプト自動生成 AI指示書を
@@ -35,7 +35,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500.temu.xml (TermE
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://kikusui.co.jp/ (PMX-A シリーズ 通信インターフェースマニュアル) を元に、
 
 菊水電子工業 (KIKUSUI) PMX-A シリーズ コンパクト直流安定化電源 用の LxiRaw マクロスクリプト自動生成 AI指示書を
@@ -52,7 +52,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Kiku_PMX.temu.xml (TermEmulatorP
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.hioki.com/jp/products/detail?product_key=5624 (IM3536 通信コマンド取扱説明書) を元に、
 
 日置電機 (HIOKI) IM3536 LCRメータ 用の LxiRaw マクロスクリプト自動生成 AI指示書を
@@ -69,7 +69,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Hioki_IM3536.temu.xml (TermEmula
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://tmi.yokogawa.com/ (IM WT310E-17JA 通信インタフェース ユーザーズマニュアル) を元に、
 
 横河計測 (YOKOGAWA) WT310E デジタルパワーメータ (LAN Raw) 用の LxiRaw マクロスクリプト自動生成 AI指示書を
@@ -86,7 +86,7 @@ Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Yoko_WT310E.temu.xml (TermEmulat
 
 ------------------------------------------------------------------------------------------
 
-Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
+Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\TermAddIn\LXI\LxiRaw\LxiRaw取扱説明書.Md、および Manual\Apr\TermEmulator\TermEmulator操作説明書.Md を読み込んで、
 https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html (R&S FSV3000 / FSVA3000 User Manual) を元に、
 
 Rohde & Schwarz R&S FSVA3000 シグナル・スペクトラムアナライザ 用の LxiRaw マクロスクリプト自動生成 AI指示書を
