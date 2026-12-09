@@ -10,6 +10,8 @@
       <ProtocolOption Key="DualStackIpv6" Value="true" />
       <ProtocolOption Key="IdnResponse" Value="Rohde&amp;Schwarz,FSVA3030,1330.5000K30/100001,1.50" />
       <ProtocolOption Key="SubAddress" Value="" />
+      <ProtocolOption Key="EnableAdvertiser" Value="true" />
+      <ProtocolOption Key="AdvertiserHttpPort" Value="8080" />
     </ProtocolOptions>
     <Rules>
       <Rule RuleId="r001" Enabled="true" Name="IDN Query" Priority="10" PatternType="ExactAscii" MatchPattern="*IDN?" CaseSensitive="false" ReplyPayload="Rohde&amp;Schwarz,FSVA3030,1330.5000K30/100001,1.50" ReplyIsHex="false" ResponseDelayMs="5" AppendChecksum="None" AppendTerminator="true" MemoryWriteExpression="" />

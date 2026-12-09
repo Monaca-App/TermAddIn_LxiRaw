@@ -5,15 +5,15 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://www.keysight.com/find/34461A (Keysight Truevolt Series DMM Operating and Service Guide) を元に、
 
 Keysight Technologies Truevolt 34461A 6.5桁 DMM 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keysight_34461A_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keysight_34461A_prompt.md として作成してください
 
 続いて その Keysight_34461A_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keysight_34461A.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keysight_34461A.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 Keysight_34461A.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keysight_34461A.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keysight_34461A.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
 
 ------------------------------------------------------------------------------------------
@@ -22,15 +22,15 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://www.tek.com/en/products/keithley/digital-multimeter/dmm6500 (DMM6500 Reference Manual) を元に、
 
 Keithley Instruments DMM6500 6.5桁 グラフィカル DMM 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500_prompt.md として作成してください
 
 続いて その Keithley_DMM6500_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 Keithley_DMM6500.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Keithley_DMM6500.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
 
 ------------------------------------------------------------------------------------------
@@ -39,15 +39,15 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://kikusui.co.jp/ (PMX-A シリーズ 通信インターフェースマニュアル) を元に、
 
 菊水電子工業 (KIKUSUI) PMX-A シリーズ コンパクト直流安定化電源 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Kiku_PMX_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Kiku_PMX_prompt.md として作成してください
 
 続いて その Kiku_PMX_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Kiku_PMX.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Kiku_PMX.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 Kiku_PMX.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Kiku_PMX.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Kiku_PMX.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
 
 ------------------------------------------------------------------------------------------
@@ -56,15 +56,15 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://www.hioki.com/jp/products/detail?product_key=5624 (IM3536 通信コマンド取扱説明書) を元に、
 
 日置電機 (HIOKI) IM3536 LCRメータ 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Hioki_IM3536_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Hioki_IM3536_prompt.md として作成してください
 
 続いて その Hioki_IM3536_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Hioki_IM3536.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Hioki_IM3536.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 Hioki_IM3536.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Hioki_IM3536.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Hioki_IM3536.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
 
 ------------------------------------------------------------------------------------------
@@ -73,15 +73,15 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://tmi.yokogawa.com/ (IM WT310E-17JA 通信インタフェース ユーザーズマニュアル) を元に、
 
 横河計測 (YOKOGAWA) WT310E デジタルパワーメータ (LAN Raw) 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Yoko_WT310E_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Yoko_WT310E_prompt.md として作成してください
 
 続いて その Yoko_WT310E_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Yoko_WT310E.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Yoko_WT310E.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 Yoko_WT310E.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\Yoko_WT310E.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\Yoko_WT310E.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
 
 ------------------------------------------------------------------------------------------
@@ -90,13 +90,13 @@ Manual\Apr\TermAddIn\マクロスクリプト取扱説明書.Md、Manual\Apr\Ter
 https://www.rohde-schwarz.com/manual/r-s-fsv-signal-and-spectrum-analyzer-manuals-sur-60824.html (R&S FSV3000 / FSVA3000 User Manual) を元に、
 
 Rohde & Schwarz R&S FSVA3000 シグナル・スペクトラムアナライザ 用の LxiRaw マクロスクリプト自動生成 AI指示書を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\RS_FSVA_prompt.md として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\RS_FSVA_prompt.md として作成してください
 
 続いて その RS_FSVA_prompt.md から LxiRaw マクロスクリプト を
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\RS_FSVA.csv として作成してください
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\RS_FSVA.csv として作成してください
 
 取得回数・サンプリング周期・タイムスタンプ付加の有無をパラメータで指定できるようにしてください。
 
 さらに、上記 RS_FSVA.csv の全コマンドに対して実機なしで応答・検証できる TermEmulator 用対向シミュレータプロファイルを
-Apr\Term\ExtAnalysis\TermAnalysis.LxiRaw\Sample\RS_FSVA.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
+Apr\Term\ExtAnalysis\LXI\TermAnalysis.LxiRaw\Sample\RS_FSVA.temu.xml (TermEmulatorProfile Version="1.0"、UTF-8 with BOM / CRLF) として作成してください。
 （仮想 LXI アドバタイザ設定、*IDN? および各測定・制御コマンドの応答ルールを含め、LxiMulti の場合は複数チャネルを 1 ファイルに同時定義してください。）
