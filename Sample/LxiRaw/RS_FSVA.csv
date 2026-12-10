@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiRaw)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Rohde & Schwarz FSVA3000 シグナル・スペクトラムアナライザ
 ; 準拠マニュアル: FSVA3000 User Manual (https://www.rohde-schwarz.com/)
 ; ==============================================================================
@@ -11,6 +11,7 @@ COMMAND, "RAW_FSVA_INIT"
 ,PARAM, "PORT", Text, "TCPポート", "5025"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS;INIT:CONT OFF", "*RST;*CLS;INIT:CONT OFF"
+
 ,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
 ,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
 ,SEQUENCE, 30, Exit
@@ -25,6 +26,7 @@ COMMAND, "RAW_FSVA_MEAS_PEAK", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, LxiRaw_Send, "FREQ:CENT $CENTER_FREQ$;FREQ:SPAN $SPAN_FREQ$"
 ,SEQUENCE, 30, Param_Set, "RAW_FSVA_MEAS_PEAK", "0", "LOOP_CNT"
@@ -49,5 +51,6 @@ COMMAND, "RAW_FSVA_MEAS_PEAK", "RESULT_DATA"
 
 COMMAND, "RAW_FSVA_CLOSE"
 ,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+
 ,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
 ,SEQUENCE, 20, Exit

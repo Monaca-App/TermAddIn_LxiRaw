@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; Term Macro Script (LxiRaw)
-; 生成AI: Antigravity (Gemini)
+; 生成AI: Antigravity (Gemini 4 Carbon (Medium))
 ; 対象機器: Keithley DMM6500 6.5桁デジタルマルチメータ
 ; 準拠マニュアル: DMM6500 Reference Manual (https://www.tek.com/)
 ; ==============================================================================
@@ -11,6 +11,7 @@ COMMAND, "RAW_DMM6500_INIT"
 ,PARAM, "PORT", Text, "TCPポート", "5025"
 ,PARAM, "ALIAS", List, "セッションエイリアス", "default"
 ,PARAM, "INIT_CMD", List, "初期化コマンド", "*CLS", "*RST;*CLS"
+
 ,SEQUENCE, 10, LxiRaw_Open, "$IP$", $PORT$, 5000, "$ALIAS$"
 ,SEQUENCE, 20, LxiRaw_Send, "$INIT_CMD$"
 ,SEQUENCE, 30, Exit
@@ -24,6 +25,7 @@ COMMAND, "RAW_DMM6500_MEAS_DCV", "RESULT_DATA"
 ,PARAM, "RESULT_DATA", Range, "測定データ結果", ""
 ,PARAM, "RAW_VAL", Work, "受信ワーク値", ""
 ,PARAM, "LOOP_CNT", Work, "ループカウンタ", "0"
+
 ,SEQUENCE, 10, Time_Stamp, $TIMESTAMP_EN$
 ,SEQUENCE, 20, Judge, EQU, "$MEAS_FUNC$", "VOLT:AC", #SETUP_NPLC#
 ,SEQUENCE, 30, LxiRaw_Send, ":SENS:FUNC 'VOLT:AC'"
@@ -50,5 +52,6 @@ COMMAND, "RAW_DMM6500_MEAS_DCV", "RESULT_DATA"
 
 COMMAND, "RAW_DMM6500_CLOSE"
 ,PARAM, "ALIAS", List, "切断エイリアス", "", "default", "ALL"
+
 ,SEQUENCE, 10, LxiRaw_Close, "$ALIAS$"
 ,SEQUENCE, 20, Exit
