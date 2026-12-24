@@ -39,7 +39,7 @@ VBA マクロを一切記述することなく、 **標準の `.xlsx`（マク�
 4. **IPv4 / IPv6 デュアルスタック ＆ 共通基盤 `TermAnalysis.Lxi.Core` 標準同梱**
    * 統一されたプロパティ画面（`UcLxiProperties`）で IPv4 / IPv6 アドレス（`::1`, `[fe80::1%eth0]` 等）およびホスト名を設定でき、共通基盤 `TermAnalysis.Lxi.Core` のセッション管理・探索ライブラリが標準同梱されています。
 5. **生成 AI プロンプトによる CSV コマンド自動生成 ＆ `TermEmulator` 仮想スレーブ連携**
-   * [GpibAddIn](https://github.com/Monaca-App/GpibAddIn) と同様、計測器の仕様書 PDF から機器コマンド定義 CSV（ミニシーケンス）を自動生成する **生成 AI プロンプト（`*_prompt.md`）** に加え、実機なしで即動作する **サンプル CSV（`*.csv`）・ActiveX ボタン付き Excel サンプルブック（`*.xlsx`）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 6 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiRaw` 仮想スレーブ（`TermAddIn_LxiRaw.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の TCP モニターにより、実機なしで基本 SCPI 通信を検証できます。
+   * [GpibAddIn](https://github.com/Monaca-App/GpibAddIn) と同様、計測器の仕様書 PDF から機器コマンド定義 CSV（ミニシーケンス）を自動生成する **生成 AI プロンプト（`*_prompt.md`）** に加え、実機なしで即動作する **サンプル CSV（`*.csv`）・実行ボタン付き Excel サンプルブック（`*.xlsx`・ActiveX 非依存）・TermEmulator 用プロファイル（`*.temu.xml`）の 4 点セット（全 6 機種）** を標準同梱しています。 **[TermEmulator](https://github.com/Monaca-App/TermEmulator)** の `LxiRaw` 仮想スレーブ（`TermAddIn_LxiRaw.License` 相互共用）および **[c2c](https://github.com/Monaca-App/c2c)** の TCP モニターにより、実機なしで基本 SCPI 通信を検証できます。
 
 ---
 
@@ -74,7 +74,7 @@ TermAddIn メイン画面の **[通信モード(M)]** で **LXI Raw Socket (SCPI
 
 ## 📦 同梱サンプル資材（`Sample/LxiRaw/`）
 
-実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・ActiveX ボタン付き Excel ブック・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 6 機種分、および生成手順をまとめた指示書を **`Sample/LxiRaw/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiRaw\` へ配置されます）。
+実機なしで即座に動作確認できる **4 点セット（Shift-JIS CSV マクロ・実行ボタン付き Excel ブック（ActiveX 非依存）・TermEmulator プロファイル・AI 自動生成プロンプト）** を全 6 機種分、および生成手順をまとめた指示書を **`Sample/LxiRaw/`** に同梱しています（インストール時は `C:\Program Files (x86)\Monaca_App_Store\Monaca Sample\TermAddIn\LXI\LxiRaw\` へ配置されます）。
 
 | 対象機種 | サンプルマクロ（CSV） | Excel サンプルブック | TermEmulator プロファイル | AI 自動生成プロンプト |
 | :--- | :--- | :--- | :--- | :--- |
